@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Management Portfolio - [Your Name]</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #333;
+      scroll-behavior: smooth;
+      background-color: #fafafa;
+    }
+    section {
+      min-height: 100vh;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h1, h2 {
+      margin-bottom: 20px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #004aad, #1ecbe1);
+      color: white;
+    }
+    .cta-button {
+      padding: 12px 24px;
+      background: #ff7f50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 10px;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 900px;
+      margin: auto;
+      align-items: center;
+    }
+    .image-placeholder {
+      background: #e0e0e0;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+    }
+    .counter {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #004aad;
+    }
+    .slider-container {
+      position: relative;
+      width: 80%;
+      max-width: 800px;
+      overflow: hidden;
+    }
+    .slider-container img {
+      width: 100%;
+      display: block;
+    }
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #ff7f50;
+      cursor: ew-resize;
+      z-index: 10;
+    }
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+    }
+    .gallery {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .gallery img {
+      flex: 0 0 auto;
+      width: 250px;
+      height: 180px;
+      object-fit: cover;
+      scroll-snap-align: start;
+      border-radius: 8px;
+    }
+    @media (max-width: 768px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <h1>From Idea to Impact</h1>
+  <p>I’m [Your Name], a Product Manager blending strategy, empathy, and data to deliver products that delight users and drive business growth.</p>
+  <a href="#step1" class="cta-button">Explore My PM Process</a>
+</section>
+
+<!-- STEP 1 -->
+<section id="step1">
+  <h2>Step 1: Discovery & Research</h2>
+  <div class="two-col">
+    <div>
+      <p>Every great product starts with understanding. I conduct user interviews, analyze trends, and collaborate to uncover hidden opportunities.</p>
+      <p><strong>Example:</strong> Interviewed 25 entrepreneurs for a lending platform → identified top 3 barriers to adoption.</p>
+    </div>
+    <div class="image-placeholder">Persona Screenshot</div>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section id="step2">
+  <h2>Step 2: Problem Definition</h2>
+  <div class="two-col">
+    <div>
+      <p>I distill research into clear product problem statements for team alignment.</p>
+      <p><strong>Example:</strong> “For small business owners struggling with cash flow, our lending app offers instant micro-loans, reducing approval time from 2 weeks to under 24 hours.”</p>
+    </div>
+    <div class="image-placeholder">Before/After Scope Doc</div>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section id="step3">
+  <h2>Step 3: Ideation & Design</h2>
+  <p>From brainstorming to prototyping, I ensure solutions are user-centered and feasible.</p>
+  <iframe src="https://www.figma.com/embed?embed_host=share&url=YOUR_FIGMA_LINK"></iframe>
+</section>
+
+<!-- STEP 4 -->
+<section id="step4">
+  <h2>Step 4: Development & Delivery</h2>
+  <p>Through agile sprints, I coordinate teams to deliver quality features on time.</p>
+  <div class="gallery">
+    <img src="sprint1.jpg" alt="Sprint 1">
+    <img src="sprint2.jpg" alt="Sprint 2">
+    <img src="sprint3.jpg" alt="Sprint 3">
+    <img src="sprint4.jpg" alt="Sprint 4">
+  </div>
+</section>
+
+<!-- STEP 5 -->
+<section id="step5">
+  <h2>Step 5: Launch & Measurement</h2>
+  <p>Launch is just the start. I track metrics to guide next steps.</p>
+  <div class="counter" id="kpi1">0%</div>
+  <p>User activation increase post-launch</p>
+</section>
+
+<!-- STEP 6 -->
+<section id="step6">
+  <h2>Step 6: Iteration & Growth</h2>
+  <p>I use post-launch insights to refine features and add impactful improvements.</p>
+  <div class="slider-container" id="slider">
+    <img src="before.jpg" alt="Before">
+    <img src="after.jpg" alt="After" style="position: absolute; top:0; left:0; clip-path: inset(0 50% 0 0);">
+    <div class="slider-handle" style="left:50%;"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="hero">
+  <h2>Let’s Build Something Great Together.</h2>
+  <a href="#" class="cta-button">Download My Resume</a>
+  <a href="#" class="cta-button">Book a Coffee Chat</a>
+</section>
+
+<script>
+  // Fade-in on scroll
+  const sections = document.querySelectorAll("section");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("visible");
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(section => observer.observe(section));
+
+  // KPI Counter Animation
+  const counter = document.getElementById('kpi1');
+  let started = false;
+  const counterObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !started) {
+      started = true;
+      let count = 0;
+      const target = 38;
+      const interval = setInterval(() => {
+        count++;
+        counter.textContent = count + "%";
+        if (count >= target) clearInterval(interval);
+      }, 40);
+    }
+  });
+  counterObserver.observe(counter);
+
+  // Before/After Slider
+  const slider = document.getElementById("slider");
+  const afterImg = slider.querySelectorAll("img")[1];
+  const handle = slider.querySelector(".slider-handle");
+
+  slider.addEventListener("mousedown", startSlide);
+  slider.addEventListener("touchstart", startSlide);
+
+  function startSlide(e) {
+    e.preventDefault();
+    document.addEventListener("mousemove", slide);
+    document.addEventListener("mouseup", stopSlide);
+    document.addEventListener("touchmove", slide);
+    document.addEventListener("touchend", stopSlide);
+  }
+  function slide(e) {
+    let pos = e.pageX || e.touches[0].pageX;
+    let rect = slider.getBoundingClientRect();
+    let offset = pos - rect.left;
+    let percentage = Math.max(0, Math.min(offset / rect.width, 1)) * 100;
+    handle.style.left = percentage + "%";
+    afterImg.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+  }
+  function stopSlide() {
+    document.removeEventListener("mousemove", slide);
+    document.removeEventListener("mouseup", stopSlide);
+    document.removeEventListener("touchmove", slide);
+    document.removeEventListener("touchend", stopSlide);
+  }
+</script>
+
+</body>
+</html>
